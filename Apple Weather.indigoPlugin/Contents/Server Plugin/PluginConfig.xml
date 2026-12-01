@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<PluginConfig>
+	<SupportURL>https://github.com/durosity/Indigo-AppleWeather</SupportURL>
+
+	<Field id="credsTitle" type="label" fontSize="regular">
+		<Label>WeatherKit Credentials</Label>
+	</Field>
+	<Field id="credsHelp" type="label" fontSize="small" fontColor="darkgray">
+		<Label>These come from your own Apple Developer account. See the README for step-by-step setup.</Label>
+	</Field>
+	<Field id="teamId" type="textfield">
+		<Label>Team ID:</Label>
+	</Field>
+	<Field id="keyId" type="textfield">
+		<Label>Key ID:</Label>
+	</Field>
+	<Field id="serviceId" type="textfield">
+		<Label>Service ID:</Label>
+	</Field>
+	<Field id="serviceIdHelp" type="label" fontSize="small" fontColor="darkgray">
+		<Label>The identifier you registered, e.g. com.yourname.indigoweather</Label>
+	</Field>
+	<Field id="keySource" type="menu" defaultValue="file">
+		<Label>Private key:</Label>
+		<List>
+			<Option value="file">Key file in Indigo's plugin prefs folder</Option>
+			<Option value="path">Key file elsewhere (full path)</Option>
+			<Option value="paste">Paste key contents</Option>
+		</List>
+	</Field>
+	<Field id="keyName" type="textfield" visibleBindingId="keySource" visibleBindingValue="file">
+		<Label>Key file name:</Label>
+	</Field>
+	<Field id="keyNameHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="keySource" visibleBindingValue="file">
+		<Label>e.g. AuthKey_ABC123DEFG.p8, placed in Indigo's Preferences/Plugins folder so it moves with your Indigo install.</Label>
+	</Field>
+	<Field id="keyPath" type="textfield" visibleBindingId="keySource" visibleBindingValue="path">
+		<Label>Key file path:</Label>
+	</Field>
+	<Field id="keyPathHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="keySource" visibleBindingValue="path">
+		<Label>Full path to the .p8 file. Avoid Documents, Desktop and Downloads: macOS privacy protection can stop Indigo reading them.</Label>
+	</Field>
+	<Field id="keyText" type="textfield" secure="true" visibleBindingId="keySource" visibleBindingValue="paste">
+		<Label>Key contents:</Label>
+	</Field>
+	<Field id="keyTextHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="keySource" visibleBindingValue="paste">
+		<Label>Paste the whole .p8 file, including the BEGIN/END lines.</Label>
+	</Field>
+
+	<Field id="sep1" type="separator"/>
+
+	<Field id="requestTitle" type="label" fontSize="regular">
+		<Label>Requests</Label>
+	</Field>
+	<Field id="language" type="textfield" defaultValue="en-GB">
+		<Label>Language:</Label>
+	</Field>
+	<Field id="countryCode" type="textfield" defaultValue="GB">
+		<Label>Country code:</Label>
+	</Field>
+	<Field id="countryHelp" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Two-letter ISO code for your location. Needed for weather alerts.</Label>
+	</Field>
+	<Field id="timezone" type="textfield" defaultValue="">
+		<Label>Time zone:</Label>
+	</Field>
+	<Field id="timezoneHelp" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Leave blank to use the Mac's time zone, or enter e.g. Europe/London.</Label>
+	</Field>
+	<Field id="pollInterval" type="menu" defaultValue="5">
+		<Label>Update every:</Label>
+		<List>
+			<Option value="5">5 minutes</Option>
+			<Option value="10">10 minutes</Option>
+			<Option value="15">15 minutes</Option>
+			<Option value="30">30 minutes</Option>
+			<Option value="60">60 minutes</Option>
+		</List>
+	</Field>
+
+	<Field id="sep2" type="separator"/>
+
+	<Field id="unitsTitle" type="label" fontSize="regular">
+		<Label>Units</Label>
+	</Field>
+	<Field id="tempUnit" type="menu" defaultValue="C">
+		<Label>Temperature:</Label>
+		<List>
+			<Option value="C">°C</Option>
+			<Option value="F">°F</Option>
+		</List>
+	</Field>
+	<Field id="windUnit" type="menu" defaultValue="mph">
+		<Label>Wind speed:</Label>
+		<List>
+			<Option value="mph">mph</Option>
+			<Option value="kph">km/h</Option>
+			<Option value="ms">m/s</Option>
+			<Option value="kn">knots</Option>
+		</List>
+	</Field>
+	<Field id="pressureUnit" type="menu" defaultValue="hPa">
+		<Label>Pressure:</Label>
+		<List>
+			<Option value="hPa">hPa (mb)</Option>
+			<Option value="inHg">inHg</Option>
+			<Option value="mmHg">mmHg</Option>
+		</List>
+	</Field>
+	<Field id="precipUnit" type="menu" defaultValue="mm">
+		<Label>Precipitation:</Label>
+		<List>
+			<Option value="mm">mm</Option>
+			<Option value="in">inches</Option>
+		</List>
+	</Field>
+	<Field id="distanceUnit" type="menu" defaultValue="mi">
+		<Label>Visibility:</Label>
+		<List>
+			<Option value="mi">miles</Option>
+			<Option value="km">km</Option>
+		</List>
+	</Field>
+	<Field id="decimals" type="menu" defaultValue="1">
+		<Label>Decimal places:</Label>
+		<List>
+			<Option value="0">0</Option>
+			<Option value="1">1</Option>
+		</List>
+	</Field>
+
+	<Field id="sep3" type="separator"/>
+
+	<Field id="showDebugInfo" type="checkbox" defaultValue="false">
+		<Label>Debug logging:</Label>
+		<Description>Log requests and responses</Description>
+	</Field>
+</PluginConfig>

@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<Events>
+	<Event id="rainStarting">
+		<Name>Rain Expected Soon</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Next Hour device:</Label>
+				<List class="self" method="nextHourDeviceList" dynamicReload="true"/>
+			</Field>
+			<Field id="minutes" type="textfield" defaultValue="10">
+				<Label>Within (minutes):</Label>
+			</Field>
+			<Field id="minutesHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Fires once when it starts raining or rain becomes due within this window. Uses the device's chance and intensity thresholds.</Label>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="rainStopped">
+		<Name>Rain Stopped</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Next Hour device:</Label>
+				<List class="self" method="nextHourDeviceList" dynamicReload="true"/>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="alertIssued">
+		<Name>Weather Alert Issued</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Weather Alerts device:</Label>
+				<List class="self" method="alertDeviceList" dynamicReload="true"/>
+			</Field>
+			<Field id="minSeverity" type="menu" defaultValue="minor">
+				<Label>Minimum severity:</Label>
+				<List>
+					<Option value="minor">Minor</Option>
+					<Option value="moderate">Moderate</Option>
+					<Option value="severe">Severe</Option>
+					<Option value="extreme">Extreme</Option>
+				</List>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="alertsCleared">
+		<Name>All Weather Alerts Cleared</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Weather Alerts device:</Label>
+				<List class="self" method="alertDeviceList" dynamicReload="true"/>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="forecastThreshold">
+		<Name>Forecast Threshold</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu">
+				<Label>Location from:</Label>
+				<List class="self" method="locationDeviceList" dynamicReload="true"/>
+			</Field>
+			<Field id="metric" type="menu" defaultValue="temperature">
+				<Label>When the:</Label>
+				<List>
+					<Option value="temperature">Temperature</Option>
+					<Option value="apparentTemperature">Feels-like temperature</Option>
+					<Option value="windSpeed">Wind speed</Option>
+					<Option value="windGust">Wind gust</Option>
+					<Option value="uvIndex">UV index</Option>
+					<Option value="precipitationChance">Chance of rain (%)</Option>
+					<Option value="precipitationAmount">Total rainfall</Option>
+				</List>
+			</Field>
+			<Field id="period" type="menu" defaultValue="tonight">
+				<Label>During:</Label>
+				<List>
+					<Option value="tonight">Tonight (6 pm to 9 am)</Option>
+					<Option value="today">The rest of today</Option>
+					<Option value="tomorrow">Tomorrow (all day)</Option>
+					<Option value="nextHours">The next few hours</Option>
+				</List>
+			</Field>
+			<Field id="hours" type="textfield" defaultValue="6" visibleBindingId="period" visibleBindingValue="nextHours">
+				<Label>Hours:</Label>
+			</Field>
+			<Field id="comparison" type="menu" defaultValue="below">
+				<Label>Goes:</Label>
+				<List>
+					<Option value="below">Below</Option>
+					<Option value="above">Above</Option>
+				</List>
+			</Field>
+			<Field id="value" type="textfield" defaultValue="1">
+				<Label>Value:</Label>
+			</Field>
+			<Field id="thresholdHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Uses the units set in the plugin config. "Below" checks the lowest forecast value in the period, "Above" the highest; total rainfall adds the period up. Fires once per period when the condition becomes true.</Label>
+			</Field>
+		</ConfigUI>
+	</Event>
+</Events>

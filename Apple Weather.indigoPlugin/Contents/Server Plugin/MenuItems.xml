@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<MenuItems>
+	<MenuItem id="testCredentials">
+		<Name>Test WeatherKit Credentials</Name>
+		<CallbackMethod>menuTestCredentials</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="saveRawResponse">
+		<Name>Save Raw WeatherKit Response</Name>
+		<CallbackMethod>menuSaveRawResponse</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="refreshAll">
+		<Name>Refresh All Devices Now</Name>
+		<CallbackMethod>menuRefreshAll</CallbackMethod>
+	</MenuItem>
+</MenuItems>

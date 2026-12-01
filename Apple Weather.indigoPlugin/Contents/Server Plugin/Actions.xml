@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<Actions>
+	<Action id="refreshAll">
+		<Name>Refresh All Weather Devices</Name>
+		<CallbackMethod>actionRefreshAll</CallbackMethod>
+	</Action>
+</Actions>

@@ -1,0 +1,928 @@
+<?xml version="1.0"?>
+<Devices>
+	<Device type="sensor" id="currentConditions">
+		<Name>Current Conditions</Name>
+		<ConfigUI>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="AllowOnStateChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="AllowSensorValueChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="sepSummary" type="separator"/>
+			<Field id="summaryTemplate" type="textfield" defaultValue="Currently {condition|lower} and {temperature} degrees[, feeling like {feelsLikeIfDifferent}][, with {windDescription}].">
+				<Label>Spoken summary:</Label>
+			</Field>
+			<Field id="summaryHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Use any state in {curly brackets}, plus {windDescription}, {windDirectionName} and {feelsLikeIfDifferent}. Add |lower or |upper to change case, e.g. {condition|lower}. Text in [square brackets] is left out when a placeholder inside it is empty. Clear the box to restore the default.</Label>
+			</Field>
+			<Field id="useIndigoLocation" type="checkbox" defaultValue="true">
+				<Label>Location:</Label>
+				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
+			</Field>
+			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Latitude:</Label>
+			</Field>
+			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Longitude:</Label>
+			</Field>
+			<Field id="sepHistory" type="separator"/>
+			<Field id="logHistory" type="checkbox" defaultValue="false">
+				<Label>Log weather history:</Label>
+				<Description>Record weather values in Indigo's SQL Logger</Description>
+			</Field>
+			<Field id="logHistoryHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Off keeps the history database small. Rain and alert on/off changes are always recorded.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="status">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Status</TriggerLabel>
+				<ControlPageLabel>Status</ControlPageLabel>
+			</State>
+			<State id="lastUpdate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Update</TriggerLabel>
+				<ControlPageLabel>Last Update</ControlPageLabel>
+			</State>
+			<State id="asOf">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Observation Time</TriggerLabel>
+				<ControlPageLabel>Observation Time</ControlPageLabel>
+			</State>
+			<State id="condition">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Condition</TriggerLabel>
+				<ControlPageLabel>Condition</ControlPageLabel>
+			</State>
+			<State id="conditionCode">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Condition Code</TriggerLabel>
+				<ControlPageLabel>Condition Code</ControlPageLabel>
+			</State>
+			<State id="temperature">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Temperature</TriggerLabel>
+				<ControlPageLabel>Temperature</ControlPageLabel>
+			</State>
+			<State id="apparentTemperature">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Feels Like</TriggerLabel>
+				<ControlPageLabel>Feels Like</ControlPageLabel>
+			</State>
+			<State id="dewPoint">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Dew Point</TriggerLabel>
+				<ControlPageLabel>Dew Point</ControlPageLabel>
+			</State>
+			<State id="humidity">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Humidity (%)</TriggerLabel>
+				<ControlPageLabel>Humidity (%)</ControlPageLabel>
+			</State>
+			<State id="pressure">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Pressure</TriggerLabel>
+				<ControlPageLabel>Pressure</ControlPageLabel>
+			</State>
+			<State id="pressureTrend">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Pressure Trend</TriggerLabel>
+				<ControlPageLabel>Pressure Trend</ControlPageLabel>
+			</State>
+			<State id="windSpeed">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Wind Speed</TriggerLabel>
+				<ControlPageLabel>Wind Speed</ControlPageLabel>
+			</State>
+			<State id="windGust">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Wind Gust</TriggerLabel>
+				<ControlPageLabel>Wind Gust</ControlPageLabel>
+			</State>
+			<State id="windDirection">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Wind Direction (°)</TriggerLabel>
+				<ControlPageLabel>Wind Direction (°)</ControlPageLabel>
+			</State>
+			<State id="windDirectionCardinal">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Wind Direction</TriggerLabel>
+				<ControlPageLabel>Wind Direction</ControlPageLabel>
+			</State>
+			<State id="uvIndex">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>UV Index</TriggerLabel>
+				<ControlPageLabel>UV Index</ControlPageLabel>
+			</State>
+			<State id="visibility">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Visibility</TriggerLabel>
+				<ControlPageLabel>Visibility</ControlPageLabel>
+			</State>
+			<State id="cloudCover">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Cloud Cover (%)</TriggerLabel>
+				<ControlPageLabel>Cloud Cover (%)</ControlPageLabel>
+			</State>
+			<State id="precipitationIntensity">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Precipitation Intensity (per hour)</TriggerLabel>
+				<ControlPageLabel>Precipitation Intensity (per hour)</ControlPageLabel>
+			</State>
+			<State id="isDaylight">
+				<ValueType boolType="TrueFalse">Boolean</ValueType>
+				<TriggerLabel>Is Daylight</TriggerLabel>
+				<ControlPageLabel>Is Daylight</ControlPageLabel>
+			</State>
+			<State id="iconName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Icon Name (SF Symbol)</TriggerLabel>
+				<ControlPageLabel>Icon Name (SF Symbol)</ControlPageLabel>
+			</State>
+			<State id="spokenSummary">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Spoken Summary</TriggerLabel>
+				<ControlPageLabel>Spoken Summary</ControlPageLabel>
+			</State>
+			<State id="attributionUrl">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Apple Weather Attribution URL</TriggerLabel>
+				<ControlPageLabel>Apple Weather Attribution URL</ControlPageLabel>
+			</State>
+		</States>
+	</Device>
+	<Device type="sensor" id="dailyForecast">
+		<Name>Daily Forecast</Name>
+		<ConfigUI>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="AllowOnStateChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="AllowSensorValueChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="dayOffset" type="menu" defaultValue="0">
+				<Label>Forecast day:</Label>
+				<List>
+					<Option value="0">Today</Option>
+					<Option value="1">Tomorrow</Option>
+					<Option value="2">In 2 days</Option>
+					<Option value="3">In 3 days</Option>
+					<Option value="4">In 4 days</Option>
+					<Option value="5">In 5 days</Option>
+					<Option value="6">In 6 days</Option>
+					<Option value="7">In 7 days</Option>
+					<Option value="8">In 8 days</Option>
+					<Option value="9">In 9 days</Option>
+				</List>
+			</Field>
+			<Field id="sepSummary" type="separator"/>
+			<Field id="summaryTemplate" type="textfield" defaultValue="{dayName}: {condition|lower}, high {temperatureMax}, low {temperatureMin}[, with a {rainChanceIfLikely} percent chance of rain][, and {windDescription}].">
+				<Label>Spoken summary:</Label>
+			</Field>
+			<Field id="summaryHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Use any state in {curly brackets}, plus {windDescription}, {windDirectionName} and {rainChanceIfLikely}. Add |lower or |upper to change case, e.g. {condition|lower}. Text in [square brackets] is left out when a placeholder inside it is empty. Clear the box to restore the default.</Label>
+			</Field>
+			<Field id="rainChanceThreshold" type="textfield" defaultValue="20">
+				<Label>Mention rain from (%):</Label>
+			</Field>
+			<Field id="rainChanceThresholdHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>{rainChanceIfLikely} is empty below this chance of rain.</Label>
+			</Field>
+			<Field id="useIndigoLocation" type="checkbox" defaultValue="true">
+				<Label>Location:</Label>
+				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
+			</Field>
+			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Latitude:</Label>
+			</Field>
+			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Longitude:</Label>
+			</Field>
+			<Field id="sepHistory" type="separator"/>
+			<Field id="logHistory" type="checkbox" defaultValue="false">
+				<Label>Log weather history:</Label>
+				<Description>Record weather values in Indigo's SQL Logger</Description>
+			</Field>
+			<Field id="logHistoryHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Off keeps the history database small. Rain and alert on/off changes are always recorded.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="status">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Status</TriggerLabel>
+				<ControlPageLabel>Status</ControlPageLabel>
+			</State>
+			<State id="lastUpdate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Update</TriggerLabel>
+				<ControlPageLabel>Last Update</ControlPageLabel>
+			</State>
+			<State id="forecastDate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Forecast Date</TriggerLabel>
+				<ControlPageLabel>Forecast Date</ControlPageLabel>
+			</State>
+			<State id="dayName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day</TriggerLabel>
+				<ControlPageLabel>Day</ControlPageLabel>
+			</State>
+			<State id="condition">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Condition</TriggerLabel>
+				<ControlPageLabel>Condition</ControlPageLabel>
+			</State>
+			<State id="conditionCode">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Condition Code</TriggerLabel>
+				<ControlPageLabel>Condition Code</ControlPageLabel>
+			</State>
+			<State id="daytimeCondition">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Daytime Condition</TriggerLabel>
+				<ControlPageLabel>Daytime Condition</ControlPageLabel>
+			</State>
+			<State id="overnightCondition">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Overnight Condition</TriggerLabel>
+				<ControlPageLabel>Overnight Condition</ControlPageLabel>
+			</State>
+			<State id="temperatureMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>High</TriggerLabel>
+				<ControlPageLabel>High</ControlPageLabel>
+			</State>
+			<State id="temperatureMin">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Low</TriggerLabel>
+				<ControlPageLabel>Low</ControlPageLabel>
+			</State>
+			<State id="precipitationChance">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Precipitation Chance (%)</TriggerLabel>
+				<ControlPageLabel>Precipitation Chance (%)</ControlPageLabel>
+			</State>
+			<State id="precipitationAmount">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Precipitation Amount</TriggerLabel>
+				<ControlPageLabel>Precipitation Amount</ControlPageLabel>
+			</State>
+			<State id="precipitationType">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Precipitation Type</TriggerLabel>
+				<ControlPageLabel>Precipitation Type</ControlPageLabel>
+			</State>
+			<State id="snowfallAmount">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Snowfall Amount</TriggerLabel>
+				<ControlPageLabel>Snowfall Amount</ControlPageLabel>
+			</State>
+			<State id="uvIndexMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Max UV Index</TriggerLabel>
+				<ControlPageLabel>Max UV Index</ControlPageLabel>
+			</State>
+			<State id="windSpeedMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Max Wind Speed</TriggerLabel>
+				<ControlPageLabel>Max Wind Speed</ControlPageLabel>
+			</State>
+			<State id="windGustMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Max Wind Gust</TriggerLabel>
+				<ControlPageLabel>Max Wind Gust</ControlPageLabel>
+			</State>
+			<State id="sunrise">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Sunrise</TriggerLabel>
+				<ControlPageLabel>Sunrise</ControlPageLabel>
+			</State>
+			<State id="sunset">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Sunset</TriggerLabel>
+				<ControlPageLabel>Sunset</ControlPageLabel>
+			</State>
+			<State id="moonPhase">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Moon Phase</TriggerLabel>
+				<ControlPageLabel>Moon Phase</ControlPageLabel>
+			</State>
+			<State id="iconName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Icon Name (SF Symbol)</TriggerLabel>
+				<ControlPageLabel>Icon Name (SF Symbol)</ControlPageLabel>
+			</State>
+			<State id="civilDawn">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Civil Dawn</TriggerLabel>
+				<ControlPageLabel>Civil Dawn</ControlPageLabel>
+			</State>
+			<State id="civilDusk">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Civil Dusk</TriggerLabel>
+				<ControlPageLabel>Civil Dusk</ControlPageLabel>
+			</State>
+			<State id="nauticalDawn">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Nautical Dawn</TriggerLabel>
+				<ControlPageLabel>Nautical Dawn</ControlPageLabel>
+			</State>
+			<State id="nauticalDusk">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Nautical Dusk</TriggerLabel>
+				<ControlPageLabel>Nautical Dusk</ControlPageLabel>
+			</State>
+			<State id="astronomicalDawn">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Astronomical Dawn</TriggerLabel>
+				<ControlPageLabel>Astronomical Dawn</ControlPageLabel>
+			</State>
+			<State id="astronomicalDusk">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Astronomical Dusk</TriggerLabel>
+				<ControlPageLabel>Astronomical Dusk</ControlPageLabel>
+			</State>
+			<State id="solarNoon">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Solar Noon</TriggerLabel>
+				<ControlPageLabel>Solar Noon</ControlPageLabel>
+			</State>
+			<State id="moonrise">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Moonrise</TriggerLabel>
+				<ControlPageLabel>Moonrise</ControlPageLabel>
+			</State>
+			<State id="moonset">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Moonset</TriggerLabel>
+				<ControlPageLabel>Moonset</ControlPageLabel>
+			</State>
+			<State id="dayLengthMinutes">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day Length (minutes)</TriggerLabel>
+				<ControlPageLabel>Day Length (minutes)</ControlPageLabel>
+			</State>
+			<State id="dayLength">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day Length</TriggerLabel>
+				<ControlPageLabel>Day Length</ControlPageLabel>
+			</State>
+			<State id="spokenSummary">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Spoken Summary</TriggerLabel>
+				<ControlPageLabel>Spoken Summary</ControlPageLabel>
+			</State>
+		</States>
+	</Device>
+	<Device type="sensor" id="hourlyForecast">
+		<Name>Hourly Forecast</Name>
+		<ConfigUI>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="AllowOnStateChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="AllowSensorValueChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="hourOffset" type="menu" defaultValue="1">
+				<Label>Forecast hour:</Label>
+				<List>
+					<Option value="0">This hour</Option>
+					<Option value="1">In 1 hour</Option>
+					<Option value="2">In 2 hours</Option>
+					<Option value="3">In 3 hours</Option>
+					<Option value="4">In 4 hours</Option>
+					<Option value="5">In 5 hours</Option>
+					<Option value="6">In 6 hours</Option>
+					<Option value="7">In 7 hours</Option>
+					<Option value="8">In 8 hours</Option>
+					<Option value="9">In 9 hours</Option>
+					<Option value="10">In 10 hours</Option>
+					<Option value="11">In 11 hours</Option>
+					<Option value="12">In 12 hours</Option>
+					<Option value="13">In 13 hours</Option>
+					<Option value="14">In 14 hours</Option>
+					<Option value="15">In 15 hours</Option>
+					<Option value="16">In 16 hours</Option>
+					<Option value="17">In 17 hours</Option>
+					<Option value="18">In 18 hours</Option>
+					<Option value="19">In 19 hours</Option>
+					<Option value="20">In 20 hours</Option>
+					<Option value="21">In 21 hours</Option>
+					<Option value="22">In 22 hours</Option>
+					<Option value="23">In 23 hours</Option>
+				</List>
+			</Field>
+			<Field id="useIndigoLocation" type="checkbox" defaultValue="true">
+				<Label>Location:</Label>
+				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
+			</Field>
+			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Latitude:</Label>
+			</Field>
+			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Longitude:</Label>
+			</Field>
+			<Field id="sepHistory" type="separator"/>
+			<Field id="logHistory" type="checkbox" defaultValue="false">
+				<Label>Log weather history:</Label>
+				<Description>Record weather values in Indigo's SQL Logger</Description>
+			</Field>
+			<Field id="logHistoryHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Off keeps the history database small. Rain and alert on/off changes are always recorded.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="status">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Status</TriggerLabel>
+				<ControlPageLabel>Status</ControlPageLabel>
+			</State>
+			<State id="lastUpdate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Update</TriggerLabel>
+				<ControlPageLabel>Last Update</ControlPageLabel>
+			</State>
+			<State id="forecastTime">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Forecast Time</TriggerLabel>
+				<ControlPageLabel>Forecast Time</ControlPageLabel>
+			</State>
+			<State id="condition">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Condition</TriggerLabel>
+				<ControlPageLabel>Condition</ControlPageLabel>
+			</State>
+			<State id="conditionCode">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Condition Code</TriggerLabel>
+				<ControlPageLabel>Condition Code</ControlPageLabel>
+			</State>
+			<State id="temperature">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Temperature</TriggerLabel>
+				<ControlPageLabel>Temperature</ControlPageLabel>
+			</State>
+			<State id="apparentTemperature">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Feels Like</TriggerLabel>
+				<ControlPageLabel>Feels Like</ControlPageLabel>
+			</State>
+			<State id="dewPoint">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Dew Point</TriggerLabel>
+				<ControlPageLabel>Dew Point</ControlPageLabel>
+			</State>
+			<State id="humidity">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Humidity (%)</TriggerLabel>
+				<ControlPageLabel>Humidity (%)</ControlPageLabel>
+			</State>
+			<State id="precipitationChance">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Precipitation Chance (%)</TriggerLabel>
+				<ControlPageLabel>Precipitation Chance (%)</ControlPageLabel>
+			</State>
+			<State id="precipitationAmount">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Precipitation Amount</TriggerLabel>
+				<ControlPageLabel>Precipitation Amount</ControlPageLabel>
+			</State>
+			<State id="precipitationIntensity">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Precipitation Intensity (per hour)</TriggerLabel>
+				<ControlPageLabel>Precipitation Intensity (per hour)</ControlPageLabel>
+			</State>
+			<State id="precipitationType">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Precipitation Type</TriggerLabel>
+				<ControlPageLabel>Precipitation Type</ControlPageLabel>
+			</State>
+			<State id="windSpeed">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Wind Speed</TriggerLabel>
+				<ControlPageLabel>Wind Speed</ControlPageLabel>
+			</State>
+			<State id="windGust">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Wind Gust</TriggerLabel>
+				<ControlPageLabel>Wind Gust</ControlPageLabel>
+			</State>
+			<State id="windDirection">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Wind Direction (°)</TriggerLabel>
+				<ControlPageLabel>Wind Direction (°)</ControlPageLabel>
+			</State>
+			<State id="windDirectionCardinal">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Wind Direction</TriggerLabel>
+				<ControlPageLabel>Wind Direction</ControlPageLabel>
+			</State>
+			<State id="uvIndex">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>UV Index</TriggerLabel>
+				<ControlPageLabel>UV Index</ControlPageLabel>
+			</State>
+			<State id="cloudCover">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Cloud Cover (%)</TriggerLabel>
+				<ControlPageLabel>Cloud Cover (%)</ControlPageLabel>
+			</State>
+			<State id="pressure">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Pressure</TriggerLabel>
+				<ControlPageLabel>Pressure</ControlPageLabel>
+			</State>
+			<State id="visibility">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Visibility</TriggerLabel>
+				<ControlPageLabel>Visibility</ControlPageLabel>
+			</State>
+			<State id="isDaylight">
+				<ValueType boolType="TrueFalse">Boolean</ValueType>
+				<TriggerLabel>Is Daylight</TriggerLabel>
+				<ControlPageLabel>Is Daylight</ControlPageLabel>
+			</State>
+			<State id="iconName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Icon Name (SF Symbol)</TriggerLabel>
+				<ControlPageLabel>Icon Name (SF Symbol)</ControlPageLabel>
+			</State>
+		</States>
+	</Device>
+	<Device type="sensor" id="nextHour">
+		<Name>Next Hour Precipitation</Name>
+		<ConfigUI>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="AllowOnStateChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="AllowSensorValueChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="rainWindow" type="textfield" defaultValue="15">
+				<Label>Rain soon if within (min):</Label>
+			</Field>
+			<Field id="rainWindowHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>The device turns on when it's raining, or rain is due within this many minutes.</Label>
+			</Field>
+			<Field id="chanceThreshold" type="textfield" defaultValue="50">
+				<Label>Minimum chance (%):</Label>
+			</Field>
+			<Field id="intensityThreshold" type="textfield" defaultValue="0.1">
+				<Label>Minimum intensity (mm/h):</Label>
+			</Field>
+			<Field id="intensityThresholdHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>A minute counts as wet only when both thresholds are met.</Label>
+			</Field>
+			<Field id="useIndigoLocation" type="checkbox" defaultValue="true">
+				<Label>Location:</Label>
+				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
+			</Field>
+			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Latitude:</Label>
+			</Field>
+			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Longitude:</Label>
+			</Field>
+			<Field id="sepHistory" type="separator"/>
+			<Field id="logHistory" type="checkbox" defaultValue="false">
+				<Label>Log weather history:</Label>
+				<Description>Record weather values in Indigo's SQL Logger</Description>
+			</Field>
+			<Field id="logHistoryHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Off keeps the history database small. Rain and alert on/off changes are always recorded.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="status">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Status</TriggerLabel>
+				<ControlPageLabel>Status</ControlPageLabel>
+			</State>
+			<State id="lastUpdate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Update</TriggerLabel>
+				<ControlPageLabel>Last Update</ControlPageLabel>
+			</State>
+			<State id="available">
+				<ValueType boolType="TrueFalse">Boolean</ValueType>
+				<TriggerLabel>Next Hour Data Available</TriggerLabel>
+				<ControlPageLabel>Next Hour Data Available</ControlPageLabel>
+			</State>
+			<State id="rainNow">
+				<ValueType boolType="TrueFalse">Boolean</ValueType>
+				<TriggerLabel>Raining Now</TriggerLabel>
+				<ControlPageLabel>Raining Now</ControlPageLabel>
+			</State>
+			<State id="minutesUntilRain">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Minutes Until Rain (-1 = none)</TriggerLabel>
+				<ControlPageLabel>Minutes Until Rain (-1 = none)</ControlPageLabel>
+			</State>
+			<State id="minutesUntilStop">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Minutes Until Rain Stops (-1 = n/a)</TriggerLabel>
+				<ControlPageLabel>Minutes Until Rain Stops (-1 = n/a)</ControlPageLabel>
+			</State>
+			<State id="peakChance">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Peak Chance (%)</TriggerLabel>
+				<ControlPageLabel>Peak Chance (%)</ControlPageLabel>
+			</State>
+			<State id="peakIntensity">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Peak Intensity (per hour)</TriggerLabel>
+				<ControlPageLabel>Peak Intensity (per hour)</ControlPageLabel>
+			</State>
+			<State id="summary">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Summary</TriggerLabel>
+				<ControlPageLabel>Summary</ControlPageLabel>
+			</State>
+		</States>
+	</Device>
+	<Device type="sensor" id="rainOutlook">
+		<Name>Rain Outlook</Name>
+		<ConfigUI>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="AllowOnStateChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="AllowSensorValueChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="windowHours" type="textfield" defaultValue="6">
+				<Label>Look ahead (hours):</Label>
+			</Field>
+			<Field id="chanceThreshold" type="textfield" defaultValue="40">
+				<Label>Rain if chance reaches (%):</Label>
+			</Field>
+			<Field id="chanceThresholdHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>The device turns on if any hour in the window reaches this chance of rain.</Label>
+			</Field>
+			<Field id="sepSummary" type="separator"/>
+			<Field id="summaryTemplate" type="textfield" defaultValue="[{dryPhrase}][Rain likely {rainStartPhrase}][, peaking at {peakChanceIfRain} percent][ and easing off by {rainStopSpoken}][, then again from {rainReturnsSpoken}].">
+				<Label>Spoken summary:</Label>
+			</Field>
+			<Field id="summaryHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Use any state in {curly brackets}, plus {dryPhrase}, {rainStartPhrase} (now / from 2 pm), {rainStartSpoken}, {rainStopSpoken}, {rainReturnsSpoken} and {peakChanceIfRain} (peak of the first spell of rain). Add |lower or |upper to change case, e.g. {condition|lower}. Text in [square brackets] is left out when a placeholder inside it is empty. Clear the box to restore the default.</Label>
+			</Field>
+			<Field id="useIndigoLocation" type="checkbox" defaultValue="true">
+				<Label>Location:</Label>
+				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
+			</Field>
+			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Latitude:</Label>
+			</Field>
+			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Longitude:</Label>
+			</Field>
+			<Field id="sepHistory" type="separator"/>
+			<Field id="logHistory" type="checkbox" defaultValue="false">
+				<Label>Log weather history:</Label>
+				<Description>Record weather values in Indigo's SQL Logger</Description>
+			</Field>
+			<Field id="logHistoryHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Off keeps the history database small. Rain and alert on/off changes are always recorded.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="status">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Status</TriggerLabel>
+				<ControlPageLabel>Status</ControlPageLabel>
+			</State>
+			<State id="lastUpdate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Update</TriggerLabel>
+				<ControlPageLabel>Last Update</ControlPageLabel>
+			</State>
+			<State id="windowHours">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Window (hours)</TriggerLabel>
+				<ControlPageLabel>Window (hours)</ControlPageLabel>
+			</State>
+			<State id="hoursUntilRain">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Hours Until Rain (-1 = none)</TriggerLabel>
+				<ControlPageLabel>Hours Until Rain (-1 = none)</ControlPageLabel>
+			</State>
+			<State id="rainStartTime">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Rain Starts</TriggerLabel>
+				<ControlPageLabel>Rain Starts</ControlPageLabel>
+			</State>
+			<State id="rainStopTime">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Rain Stops</TriggerLabel>
+				<ControlPageLabel>Rain Stops</ControlPageLabel>
+			</State>
+			<State id="rainReturnsTime">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Rain Returns</TriggerLabel>
+				<ControlPageLabel>Rain Returns</ControlPageLabel>
+			</State>
+			<State id="dryUntil">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Dry Until</TriggerLabel>
+				<ControlPageLabel>Dry Until</ControlPageLabel>
+			</State>
+			<State id="peakChance">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Peak Chance (%)</TriggerLabel>
+				<ControlPageLabel>Peak Chance (%)</ControlPageLabel>
+			</State>
+			<State id="peakChanceTime">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Peak Chance Time</TriggerLabel>
+				<ControlPageLabel>Peak Chance Time</ControlPageLabel>
+			</State>
+			<State id="totalPrecipitation">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Total Precipitation</TriggerLabel>
+				<ControlPageLabel>Total Precipitation</ControlPageLabel>
+			</State>
+			<State id="summary">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Summary</TriggerLabel>
+				<ControlPageLabel>Summary</ControlPageLabel>
+			</State>
+			<State id="spokenSummary">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Spoken Summary</TriggerLabel>
+				<ControlPageLabel>Spoken Summary</ControlPageLabel>
+			</State>
+		</States>
+	</Device>
+	<Device type="sensor" id="weatherAlerts">
+		<Name>Weather Alerts</Name>
+		<ConfigUI>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="AllowOnStateChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="AllowSensorValueChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="minSeverity" type="menu" defaultValue="minor">
+				<Label>Minimum severity:</Label>
+				<List>
+					<Option value="minor">Minor</Option>
+					<Option value="moderate">Moderate</Option>
+					<Option value="severe">Severe</Option>
+					<Option value="extreme">Extreme</Option>
+				</List>
+			</Field>
+			<Field id="useIndigoLocation" type="checkbox" defaultValue="true">
+				<Label>Location:</Label>
+				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
+			</Field>
+			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Latitude:</Label>
+			</Field>
+			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Longitude:</Label>
+			</Field>
+			<Field id="sepHistory" type="separator"/>
+			<Field id="logHistory" type="checkbox" defaultValue="false">
+				<Label>Log weather history:</Label>
+				<Description>Record weather values in Indigo's SQL Logger</Description>
+			</Field>
+			<Field id="logHistoryHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Off keeps the history database small. Rain and alert on/off changes are always recorded.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="status">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Status</TriggerLabel>
+				<ControlPageLabel>Status</ControlPageLabel>
+			</State>
+			<State id="lastUpdate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Update</TriggerLabel>
+				<ControlPageLabel>Last Update</ControlPageLabel>
+			</State>
+			<State id="alertCount">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Active Alerts</TriggerLabel>
+				<ControlPageLabel>Active Alerts</ControlPageLabel>
+			</State>
+			<State id="highestSeverity">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Highest Severity</TriggerLabel>
+				<ControlPageLabel>Highest Severity</ControlPageLabel>
+			</State>
+			<State id="headline">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Headline</TriggerLabel>
+				<ControlPageLabel>Headline</ControlPageLabel>
+			</State>
+			<State id="areaName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Area</TriggerLabel>
+				<ControlPageLabel>Area</ControlPageLabel>
+			</State>
+			<State id="alertSummary">
+				<ValueType>String</ValueType>
+				<TriggerLabel>All Alerts</TriggerLabel>
+				<ControlPageLabel>All Alerts</ControlPageLabel>
+			</State>
+			<State id="alertIds">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Alert IDs</TriggerLabel>
+				<ControlPageLabel>Alert IDs</ControlPageLabel>
+			</State>
+			<State id="detailsUrl">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Details URL</TriggerLabel>
+				<ControlPageLabel>Details URL</ControlPageLabel>
+			</State>
+			<State id="effectiveTime">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Effective From</TriggerLabel>
+				<ControlPageLabel>Effective From</ControlPageLabel>
+			</State>
+			<State id="expireTime">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Expires</TriggerLabel>
+				<ControlPageLabel>Expires</ControlPageLabel>
+			</State>
+		</States>
+	</Device>
+	<Device type="sensor" id="apiUsage">
+		<Name>WeatherKit API Usage</Name>
+		<ConfigUI>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="AllowOnStateChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="AllowSensorValueChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="allowance" type="textfield" defaultValue="500000">
+				<Label>Monthly allowance:</Label>
+			</Field>
+			<Field id="allowanceHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Calls per month included with your Apple Developer membership. Counts only this Indigo install's requests.</Label>
+			</Field>
+			<Field id="sepHistory" type="separator"/>
+			<Field id="logHistory" type="checkbox" defaultValue="false">
+				<Label>Log weather history:</Label>
+				<Description>Record weather values in Indigo's SQL Logger</Description>
+			</Field>
+			<Field id="logHistoryHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Off keeps the history database small. Rain and alert on/off changes are always recorded.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="status">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Status</TriggerLabel>
+				<ControlPageLabel>Status</ControlPageLabel>
+			</State>
+			<State id="lastUpdate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Update</TriggerLabel>
+				<ControlPageLabel>Last Update</ControlPageLabel>
+			</State>
+			<State id="callsToday">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Calls Today</TriggerLabel>
+				<ControlPageLabel>Calls Today</ControlPageLabel>
+			</State>
+			<State id="callsThisMonth">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Calls This Month</TriggerLabel>
+				<ControlPageLabel>Calls This Month</ControlPageLabel>
+			</State>
+			<State id="failedThisMonth">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Failed Calls This Month</TriggerLabel>
+				<ControlPageLabel>Failed Calls This Month</ControlPageLabel>
+			</State>
+			<State id="projectedThisMonth">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Projected Calls This Month</TriggerLabel>
+				<ControlPageLabel>Projected Calls This Month</ControlPageLabel>
+			</State>
+			<State id="allowance">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Monthly Allowance</TriggerLabel>
+				<ControlPageLabel>Monthly Allowance</ControlPageLabel>
+			</State>
+			<State id="percentUsed">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Allowance Used (%)</TriggerLabel>
+				<ControlPageLabel>Allowance Used (%)</ControlPageLabel>
+			</State>
+			<State id="projectedPercent">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Projected Allowance Use (%)</TriggerLabel>
+				<ControlPageLabel>Projected Allowance Use (%)</ControlPageLabel>
+			</State>
+			<State id="month">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Month</TriggerLabel>
+				<ControlPageLabel>Month</ControlPageLabel>
+			</State>
+			<State id="lastCallTime">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Call</TriggerLabel>
+				<ControlPageLabel>Last Call</ControlPageLabel>
+			</State>
+		</States>
+	</Device>
+</Devices>
