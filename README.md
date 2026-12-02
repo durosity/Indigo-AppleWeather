@@ -10,17 +10,23 @@ All devices are Indigo sensors, so they work with HomeKit bridges.
 
 | Device | Main value | Notes |
 |---|---|---|
-| **Current Conditions** | Temperature | Feels-like, humidity, dew point, pressure and trend, wind, gusts, UV, visibility, cloud cover, condition, daylight |
+| **Current Conditions** | Temperature | Feels-like, humidity, dew point, pressure and trend, wind, gusts, UV and UV category, visibility, cloud cover (total plus low/mid/high), condition, daylight, and ready-made text such as "SW at 12 mph" |
+| **7-Day Forecast** | Today's high (shows high / low) | Seven days in one device (`day1_…` to `day7_…`): condition, icon, high/low, feels-like high/low, average temperature, humidity and cloud, rain chance and amount, wind, gusts, UV, sunrise/sunset. Handy for dashboards |
+| **Sun Position** | Sun height, or sun on a surface | Updated every minute from local calculations, with no WeatherKit calls: the sun's bearing and height, whether it's up, astronomical and meteorological season, and estimated solar radiation (W/m², a clear-sky model scaled by cloud cover; WeatherKit doesn't measure it). Give it a facing (e.g. `SW` for a window) to get the sun's angle to that surface and a 0–100 "sun on this surface" index, useful for blinds and overheating rooms |
 | **Daily Forecast** | Day's high (shows high / low) | Choose today, tomorrow or up to 9 days ahead. Rain chance and amount, snow, sunrise/sunset, civil/nautical/astronomical dawn and dusk, solar noon, day length, moonrise/moonset and phase |
-| **Hourly Forecast** | Temperature | Choose this hour or up to 23 hours ahead |
+| **Hourly Forecast** | Temperature | Choose this hour or up to 48 hours ahead. Includes UV category and wind as text |
 | **Next Hour Precipitation** | On when raining or rain is due soon | Minutes until rain, minutes until it stops, peak chance/intensity, a plain-English summary. Thresholds are configurable |
 | **Rain Outlook** | On when rain is likely within the window | Looks across the next N hours (default 6) of the hourly forecast. On if any hour reaches your chance threshold (default 40 %). Hours until rain, start/stop times, when rain returns, peak chance and when, total expected rainfall, "dry until" and summaries |
 | **WeatherKit API Usage** | Calls this month | Calls today and this month, failed calls, projected total for the month at the current rate, and percentage of your allowance (default 500,000, editable). No location settings |
 | **Weather Alerts** | On when alerts are active | Count, highest severity, headline, area, expiry, details link. Filter by minimum severity |
 
-Current Conditions, Daily Forecast and Hourly Forecast devices also have an `iconName` state holding an [SF Symbols](https://developer.apple.com/sf-symbols/) name for the condition (e.g. `cloud.drizzle`, or `moon.stars` on a clear night), handy for HTML control pages.
+Current Conditions, Daily Forecast and Hourly Forecast devices also have an `iconNameClassic` state using the classic Dark Sky / Visual Crossing icon names (`clear-day`, `partly-cloudy-night`, `rain`, `thunder-showers-day` and so on), so control-page image sets made for those plugins keep working. They also have an `iconName` state holding an [SF Symbols](https://developer.apple.com/sf-symbols/) name for the condition (e.g. `cloud.drizzle`, or `moon.stars` on a clear night), handy for HTML control pages.
 
-Create as many as you like (e.g. Today, Tomorrow, +3 hours). Devices sharing a location share one API call. Each device uses Indigo's location by default, or you can enter coordinates.
+Create as many as you like (e.g. Today, Tomorrow, +3 hours). Devices sharing a location share one API call.
+
+**Location:** each device uses Indigo's location by default. Untick that to type an address or place name, which is looked up once via OpenStreetMap when you save and fills in the coordinates, or enter coordinates yourself. Be specific: "Bury, UK" finds Bury St Edmunds, while "Bury, Greater Manchester" finds the right one. The device's Address column shows what was found.
+
+**Manual updates only:** tick this on a device to leave it out of scheduled polls, and update it with the **Update Now** device action (available for any device), e.g. a holiday destination you only check occasionally.
 
 ## Spoken summaries
 
@@ -56,7 +62,9 @@ Triggers fire on changes only, so restarting Indigo while it's raining won't set
 - **Refresh All Weather Devices** action
 - **Plugins › Apple Weather › Test WeatherKit Credentials**: checks your setup and lists what data Apple offers at your location
 - **Plugins › Apple Weather › Save Raw WeatherKit Response**: saves one full API response as JSON in Indigo's `Logs` folder, with the location rounded to one decimal place. Useful for bug reports.
-- **Plugins › Apple Weather › Refresh All Devices Now**
+- **Plugins › Apple Weather › Refresh All Devices Now** (includes manual-only devices)
+- **Plugins › Apple Weather › Toggle Debugging**
+- **Update Now** device action: refreshes that device's location straight away
 
 ## Setting up your Apple Developer credentials
 
@@ -78,9 +86,16 @@ You need four things: **Team ID**, **Key ID**, **Service ID** and the **.p8 priv
 
 ## API usage
 
-The plugin counts every request that reaches Apple, including failed ones, and keeps the counts in `com.durosity.indigoplugin.appleweather.usage.json` beside the plugin's preferences, so they survive restarts and migrations. Add a **WeatherKit API Usage** device to see them. If the month's projected total passes 80 % of your allowance, the plugin logs a warning once that month.
+The membership includes 500,000 WeatherKit calls per billing period, shared across everything using your keys. Unused calls don't roll over, and the Account Holder can subscribe to larger plans in the Apple Developer app. Apple shows the exact figure in your developer account under Certificates, IDs & Profiles › Services › WeatherKit (https://developer.apple.com/account/resources/services/weatherkit). It has no API for reading it automatically, so the plugin keeps its own count and lets you sync it to Apple's.
 
-These are the plugin's own counts. If your developer account uses WeatherKit elsewhere (another app, another Indigo install), Apple's total will be higher. Apple's own figure is in your developer account under Certificates, IDs & Profiles › Services › WeatherKit (https://developer.apple.com/account/resources/services/weatherkit). The membership includes 500,000 calls a month, unused calls don't roll over, and the Account Holder can subscribe to larger plans in the Apple Developer app.
+Add a **WeatherKit API Usage** device to see calls today and this period, failed calls, the projected total and the percentage of your allowance. Set it up to match Apple's page:
+
+1. **Quota resets on day:** Apple's period follows your membership date, not the calendar month. If the page says *Resets on Dec 30*, enter `30`.
+2. **Sync the count:** choose **Plugins › Apple Weather › Set WeatherKit Usage From Apple…** and enter the page's *Used* figure. The plugin counts on from there and records when you last synced. A **Set WeatherKit Usage From Apple** action is also available for action groups and scripts. Anything else using your keys after a sync isn't counted, so re-sync whenever you check Apple's page.
+
+The counts are kept in `com.durosity.indigoplugin.appleweather.usage.json` beside the plugin's preferences, so they survive restarts and migrations. If the projected total passes 80 % of your allowance, the plugin logs a warning once that period.
+
+**If the allowance runs out**, Apple replies `OVER_QUOTA`. The plugin logs it once, puts the usage device and weather devices into an error state showing *Allowance used up*, and stops making requests until the reset date, then resumes on its own.
 
 ## SQL Logger history
 
@@ -99,6 +114,10 @@ Apple requires anyone displaying WeatherKit data to show the Apple Weather trade
 - Indigo 2023.2 or later
 - An active Apple Developer Program membership
 - `PyJWT` and `cryptography` are installed automatically by Indigo from `requirements.txt`
+
+## Credits
+
+Some features were inspired by the Cynical Weather plugin (Perry The Cynic: sun orientation) and the Tomorrow.io Weather plugin (Ryan Buckner: sun position, season, UV category, multi-day forecast device, place-name locations).
 
 ## Licence
 

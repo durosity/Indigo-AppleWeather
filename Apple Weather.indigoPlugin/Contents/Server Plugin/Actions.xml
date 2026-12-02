@@ -4,4 +4,20 @@
 		<Name>Refresh All Weather Devices</Name>
 		<CallbackMethod>actionRefreshAll</CallbackMethod>
 	</Action>
+	<Action id="setUsageFromApple">
+		<Name>Set WeatherKit Usage From Apple</Name>
+		<CallbackMethod>actionSetUsageFromApple</CallbackMethod>
+		<ConfigUI>
+			<Field id="callsUsed" type="textfield">
+				<Label>Calls used:</Label>
+			</Field>
+			<Field id="callsUsedHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Copy the &apos;Used&apos; figure from developer.apple.com/account/resources/services/weatherkit. The plugin counts on from it.</Label>
+			</Field>
+		</ConfigUI>
+	</Action>
+	<Action id="updateDevice" deviceFilter="self" uiPath="DeviceActions">
+		<Name>Update Now</Name>
+		<CallbackMethod>actionUpdateDevice</CallbackMethod>
+	</Action>
 </Actions>

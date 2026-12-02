@@ -8,8 +8,24 @@
 		<Name>Save Raw WeatherKit Response</Name>
 		<CallbackMethod>menuSaveRawResponse</CallbackMethod>
 	</MenuItem>
+	<MenuItem id="setUsageFromApple">
+		<Name>Set WeatherKit Usage From Apple...</Name>
+		<CallbackMethod>menuSetUsageFromApple</CallbackMethod>
+		<ConfigUI>
+			<Field id="callsUsed" type="textfield">
+				<Label>Calls used:</Label>
+			</Field>
+			<Field id="callsUsedHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Copy the &apos;Used&apos; figure from developer.apple.com/account/resources/services/weatherkit. The plugin counts on from it.</Label>
+			</Field>
+		</ConfigUI>
+	</MenuItem>
 	<MenuItem id="refreshAll">
 		<Name>Refresh All Devices Now</Name>
 		<CallbackMethod>menuRefreshAll</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="toggleDebug">
+		<Name>Toggle Debugging</Name>
+		<CallbackMethod>menuToggleDebug</CallbackMethod>
 	</MenuItem>
 </MenuItems>

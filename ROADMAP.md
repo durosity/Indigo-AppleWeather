@@ -12,3 +12,9 @@ Planned, one feature per build. Field names are checked against a real saved Wea
 - [x] Forecast threshold triggers (e.g. tonight's low below 1 °C, gusts above X, UV above X) (v2026.12.01.005)
 - [ ] Device location from another device's lat/long states or from Indigo variables
 - [x] API usage device: calls today/this month against Apple's allowance (v2026.12.01.006)
+- [x] Usage matches Apple's billing period, syncs to Apple's figure, and pauses on OVER_QUOTA (v2026.12.01.007)
+- [x] Sun Position device with facing, sun-on-surface index, seasons and estimated solar radiation (v2026.12.01.009)
+- [x] Location by address or place name (v2026.12.01.009)
+- [x] Extra states: UV category, cloud layers, wind and temperature text; daily feels-like high/low (v2026.12.01.009)
+- [x] 7-Day Forecast device; hourly forecasts to 48 hours (v2026.12.01.009)
+- [x] Update Now action, manual-only devices, Toggle Debugging (v2026.12.01.009)

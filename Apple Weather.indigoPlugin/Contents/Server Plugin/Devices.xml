@@ -19,11 +19,21 @@
 				<Label>Location:</Label>
 				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
 			</Field>
+			<Field id="placeName" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Address or place:</Label>
+			</Field>
+			<Field id="placeNameHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>e.g. Bury, UK. Looked up once via OpenStreetMap when you save, filling in the coordinates below. Or leave blank and enter coordinates yourself.</Label>
+			</Field>
 			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
 				<Label>Latitude:</Label>
 			</Field>
 			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
 				<Label>Longitude:</Label>
+			</Field>
+			<Field id="manualOnly" type="checkbox" defaultValue="false">
+				<Label>Manual updates only:</Label>
+				<Description>Skip scheduled polls; update with the Update Now action</Description>
 			</Field>
 			<Field id="sepHistory" type="separator"/>
 			<Field id="logHistory" type="checkbox" defaultValue="false">
@@ -150,6 +160,51 @@
 				<TriggerLabel>Apple Weather Attribution URL</TriggerLabel>
 				<ControlPageLabel>Apple Weather Attribution URL</ControlPageLabel>
 			</State>
+			<State id="uvCategory">
+				<ValueType>String</ValueType>
+				<TriggerLabel>UV Category</TriggerLabel>
+				<ControlPageLabel>UV Category</ControlPageLabel>
+			</State>
+			<State id="cloudCoverLow">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Low Cloud (%)</TriggerLabel>
+				<ControlPageLabel>Low Cloud (%)</ControlPageLabel>
+			</State>
+			<State id="cloudCoverMid">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Mid Cloud (%)</TriggerLabel>
+				<ControlPageLabel>Mid Cloud (%)</ControlPageLabel>
+			</State>
+			<State id="cloudCoverHigh">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>High Cloud (%)</TriggerLabel>
+				<ControlPageLabel>High Cloud (%)</ControlPageLabel>
+			</State>
+			<State id="windString">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Wind (text)</TriggerLabel>
+				<ControlPageLabel>Wind (text)</ControlPageLabel>
+			</State>
+			<State id="temperatureString">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Temperature (text)</TriggerLabel>
+				<ControlPageLabel>Temperature (text)</ControlPageLabel>
+			</State>
+			<State id="temperatureRounded">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Temperature (whole number)</TriggerLabel>
+				<ControlPageLabel>Temperature (whole number)</ControlPageLabel>
+			</State>
+			<State id="rainChanceToday">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Rain Chance Today (%)</TriggerLabel>
+				<ControlPageLabel>Rain Chance Today (%)</ControlPageLabel>
+			</State>
+			<State id="iconNameClassic">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Icon Name (classic weather icons)</TriggerLabel>
+				<ControlPageLabel>Icon Name (classic weather icons)</ControlPageLabel>
+			</State>
 		</States>
 	</Device>
 	<Device type="sensor" id="dailyForecast">
@@ -192,11 +247,21 @@
 				<Label>Location:</Label>
 				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
 			</Field>
+			<Field id="placeName" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Address or place:</Label>
+			</Field>
+			<Field id="placeNameHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>e.g. Bury, UK. Looked up once via OpenStreetMap when you save, filling in the coordinates below. Or leave blank and enter coordinates yourself.</Label>
+			</Field>
 			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
 				<Label>Latitude:</Label>
 			</Field>
 			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
 				<Label>Longitude:</Label>
+			</Field>
+			<Field id="manualOnly" type="checkbox" defaultValue="false">
+				<Label>Manual updates only:</Label>
+				<Description>Skip scheduled polls; update with the Update Now action</Description>
 			</Field>
 			<Field id="sepHistory" type="separator"/>
 			<Field id="logHistory" type="checkbox" defaultValue="false">
@@ -373,6 +438,31 @@
 				<TriggerLabel>Spoken Summary</TriggerLabel>
 				<ControlPageLabel>Spoken Summary</ControlPageLabel>
 			</State>
+			<State id="feelsLikeMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Feels-Like High</TriggerLabel>
+				<ControlPageLabel>Feels-Like High</ControlPageLabel>
+			</State>
+			<State id="feelsLikeMin">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Feels-Like Low</TriggerLabel>
+				<ControlPageLabel>Feels-Like Low</ControlPageLabel>
+			</State>
+			<State id="dayShort">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day (short)</TriggerLabel>
+				<ControlPageLabel>Day (short)</ControlPageLabel>
+			</State>
+			<State id="highLowString">
+				<ValueType>String</ValueType>
+				<TriggerLabel>High / Low (text)</TriggerLabel>
+				<ControlPageLabel>High / Low (text)</ControlPageLabel>
+			</State>
+			<State id="iconNameClassic">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Icon Name (classic weather icons)</TriggerLabel>
+				<ControlPageLabel>Icon Name (classic weather icons)</ControlPageLabel>
+			</State>
 		</States>
 	</Device>
 	<Device type="sensor" id="hourlyForecast">
@@ -410,17 +500,52 @@
 					<Option value="21">In 21 hours</Option>
 					<Option value="22">In 22 hours</Option>
 					<Option value="23">In 23 hours</Option>
+					<Option value="24">In 24 hours</Option>
+					<Option value="25">In 25 hours</Option>
+					<Option value="26">In 26 hours</Option>
+					<Option value="27">In 27 hours</Option>
+					<Option value="28">In 28 hours</Option>
+					<Option value="29">In 29 hours</Option>
+					<Option value="30">In 30 hours</Option>
+					<Option value="31">In 31 hours</Option>
+					<Option value="32">In 32 hours</Option>
+					<Option value="33">In 33 hours</Option>
+					<Option value="34">In 34 hours</Option>
+					<Option value="35">In 35 hours</Option>
+					<Option value="36">In 36 hours</Option>
+					<Option value="37">In 37 hours</Option>
+					<Option value="38">In 38 hours</Option>
+					<Option value="39">In 39 hours</Option>
+					<Option value="40">In 40 hours</Option>
+					<Option value="41">In 41 hours</Option>
+					<Option value="42">In 42 hours</Option>
+					<Option value="43">In 43 hours</Option>
+					<Option value="44">In 44 hours</Option>
+					<Option value="45">In 45 hours</Option>
+					<Option value="46">In 46 hours</Option>
+					<Option value="47">In 47 hours</Option>
+					<Option value="48">In 48 hours</Option>
 				</List>
 			</Field>
 			<Field id="useIndigoLocation" type="checkbox" defaultValue="true">
 				<Label>Location:</Label>
 				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
 			</Field>
+			<Field id="placeName" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Address or place:</Label>
+			</Field>
+			<Field id="placeNameHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>e.g. Bury, UK. Looked up once via OpenStreetMap when you save, filling in the coordinates below. Or leave blank and enter coordinates yourself.</Label>
+			</Field>
 			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
 				<Label>Latitude:</Label>
 			</Field>
 			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
 				<Label>Longitude:</Label>
+			</Field>
+			<Field id="manualOnly" type="checkbox" defaultValue="false">
+				<Label>Manual updates only:</Label>
+				<Description>Skip scheduled polls; update with the Update Now action</Description>
 			</Field>
 			<Field id="sepHistory" type="separator"/>
 			<Field id="logHistory" type="checkbox" defaultValue="false">
@@ -547,6 +672,26 @@
 				<TriggerLabel>Icon Name (SF Symbol)</TriggerLabel>
 				<ControlPageLabel>Icon Name (SF Symbol)</ControlPageLabel>
 			</State>
+			<State id="uvCategory">
+				<ValueType>String</ValueType>
+				<TriggerLabel>UV Category</TriggerLabel>
+				<ControlPageLabel>UV Category</ControlPageLabel>
+			</State>
+			<State id="windString">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Wind (text)</TriggerLabel>
+				<ControlPageLabel>Wind (text)</ControlPageLabel>
+			</State>
+			<State id="forecastHour">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Forecast Hour (0-23)</TriggerLabel>
+				<ControlPageLabel>Forecast Hour (0-23)</ControlPageLabel>
+			</State>
+			<State id="iconNameClassic">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Icon Name (classic weather icons)</TriggerLabel>
+				<ControlPageLabel>Icon Name (classic weather icons)</ControlPageLabel>
+			</State>
 		</States>
 	</Device>
 	<Device type="sensor" id="nextHour">
@@ -576,11 +721,21 @@
 				<Label>Location:</Label>
 				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
 			</Field>
+			<Field id="placeName" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Address or place:</Label>
+			</Field>
+			<Field id="placeNameHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>e.g. Bury, UK. Looked up once via OpenStreetMap when you save, filling in the coordinates below. Or leave blank and enter coordinates yourself.</Label>
+			</Field>
 			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
 				<Label>Latitude:</Label>
 			</Field>
 			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
 				<Label>Longitude:</Label>
+			</Field>
+			<Field id="manualOnly" type="checkbox" defaultValue="false">
+				<Label>Manual updates only:</Label>
+				<Description>Skip scheduled polls; update with the Update Now action</Description>
 			</Field>
 			<Field id="sepHistory" type="separator"/>
 			<Field id="logHistory" type="checkbox" defaultValue="false">
@@ -667,11 +822,21 @@
 				<Label>Location:</Label>
 				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
 			</Field>
+			<Field id="placeName" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Address or place:</Label>
+			</Field>
+			<Field id="placeNameHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>e.g. Bury, UK. Looked up once via OpenStreetMap when you save, filling in the coordinates below. Or leave blank and enter coordinates yourself.</Label>
+			</Field>
 			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
 				<Label>Latitude:</Label>
 			</Field>
 			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
 				<Label>Longitude:</Label>
+			</Field>
+			<Field id="manualOnly" type="checkbox" defaultValue="false">
+				<Label>Manual updates only:</Label>
+				<Description>Skip scheduled polls; update with the Update Now action</Description>
 			</Field>
 			<Field id="sepHistory" type="separator"/>
 			<Field id="logHistory" type="checkbox" defaultValue="false">
@@ -771,11 +936,21 @@
 				<Label>Location:</Label>
 				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
 			</Field>
+			<Field id="placeName" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Address or place:</Label>
+			</Field>
+			<Field id="placeNameHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>e.g. Bury, UK. Looked up once via OpenStreetMap when you save, filling in the coordinates below. Or leave blank and enter coordinates yourself.</Label>
+			</Field>
 			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
 				<Label>Latitude:</Label>
 			</Field>
 			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
 				<Label>Longitude:</Label>
+			</Field>
+			<Field id="manualOnly" type="checkbox" defaultValue="false">
+				<Label>Manual updates only:</Label>
+				<Description>Skip scheduled polls; update with the Update Now action</Description>
 			</Field>
 			<Field id="sepHistory" type="separator"/>
 			<Field id="logHistory" type="checkbox" defaultValue="false">
@@ -844,6 +1019,814 @@
 			</State>
 		</States>
 	</Device>
+	<Device type="sensor" id="sunPosition">
+		<Name>Sun Position</Name>
+		<ConfigUI>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="AllowOnStateChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="AllowSensorValueChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="facing" type="textfield" defaultValue="">
+				<Label>Facing (optional):</Label>
+			</Field>
+			<Field id="facingHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Compass bearing (0-360) or point (e.g. SW) of a window or wall. Adds the sun's angle to it and a 0-100 'sun on this surface' index. Blank shows the sun's height instead.</Label>
+			</Field>
+			<Field id="useCloudCover" type="checkbox" defaultValue="true">
+				<Label>Allow for cloud:</Label>
+				<Description>Scale sunshine and radiation by WeatherKit's cloud cover</Description>
+			</Field>
+			<Field id="useCloudCoverHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Shares the normal weather update for this location. Untick to use no WeatherKit calls at all.</Label>
+			</Field>
+			<Field id="useIndigoLocation" type="checkbox" defaultValue="true">
+				<Label>Location:</Label>
+				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
+			</Field>
+			<Field id="placeName" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Address or place:</Label>
+			</Field>
+			<Field id="placeNameHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>e.g. Bury, UK. Looked up once via OpenStreetMap when you save, filling in the coordinates below. Or leave blank and enter coordinates yourself.</Label>
+			</Field>
+			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Latitude:</Label>
+			</Field>
+			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Longitude:</Label>
+			</Field>
+			<Field id="manualOnly" type="checkbox" defaultValue="false">
+				<Label>Manual updates only:</Label>
+				<Description>Skip scheduled polls; update with the Update Now action</Description>
+			</Field>
+			<Field id="sepHistory" type="separator"/>
+			<Field id="logHistory" type="checkbox" defaultValue="false">
+				<Label>Log weather history:</Label>
+				<Description>Record weather values in Indigo's SQL Logger</Description>
+			</Field>
+			<Field id="logHistoryHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Off keeps the history database small. Rain and alert on/off changes are always recorded.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="status">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Status</TriggerLabel>
+				<ControlPageLabel>Status</ControlPageLabel>
+			</State>
+			<State id="lastUpdate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Update</TriggerLabel>
+				<ControlPageLabel>Last Update</ControlPageLabel>
+			</State>
+			<State id="azimuth">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Sun Bearing (°)</TriggerLabel>
+				<ControlPageLabel>Sun Bearing (°)</ControlPageLabel>
+			</State>
+			<State id="azimuthCardinal">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Sun Direction</TriggerLabel>
+				<ControlPageLabel>Sun Direction</ControlPageLabel>
+			</State>
+			<State id="elevation">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Sun Height (°)</TriggerLabel>
+				<ControlPageLabel>Sun Height (°)</ControlPageLabel>
+			</State>
+			<State id="isUp">
+				<ValueType boolType="TrueFalse">Boolean</ValueType>
+				<TriggerLabel>Sun Is Up</TriggerLabel>
+				<ControlPageLabel>Sun Is Up</ControlPageLabel>
+			</State>
+			<State id="facing">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Facing (° , -1 = none)</TriggerLabel>
+				<ControlPageLabel>Facing (° , -1 = none)</ControlPageLabel>
+			</State>
+			<State id="relativeAzimuth">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Sun Angle To Facing (°)</TriggerLabel>
+				<ControlPageLabel>Sun Angle To Facing (°)</ControlPageLabel>
+			</State>
+			<State id="sunOnSurfaceClear">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Sun On Surface, Clear Sky (0-100)</TriggerLabel>
+				<ControlPageLabel>Sun On Surface, Clear Sky (0-100)</ControlPageLabel>
+			</State>
+			<State id="sunOnSurface">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Sun On Surface (0-100)</TriggerLabel>
+				<ControlPageLabel>Sun On Surface (0-100)</ControlPageLabel>
+			</State>
+			<State id="cloudCover">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Cloud Cover Used (%, -1 = none)</TriggerLabel>
+				<ControlPageLabel>Cloud Cover Used (%, -1 = none)</ControlPageLabel>
+			</State>
+			<State id="clearSkyRadiation">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Clear-Sky Radiation (W/m², estimate)</TriggerLabel>
+				<ControlPageLabel>Clear-Sky Radiation (W/m², estimate)</ControlPageLabel>
+			</State>
+			<State id="estimatedRadiation">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Solar Radiation (W/m², estimate)</TriggerLabel>
+				<ControlPageLabel>Solar Radiation (W/m², estimate)</ControlPageLabel>
+			</State>
+			<State id="season">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Season (astronomical)</TriggerLabel>
+				<ControlPageLabel>Season (astronomical)</ControlPageLabel>
+			</State>
+			<State id="meteorologicalSeason">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Season (meteorological)</TriggerLabel>
+				<ControlPageLabel>Season (meteorological)</ControlPageLabel>
+			</State>
+		</States>
+	</Device>
+	<Device type="sensor" id="forecastSummary">
+		<Name>7-Day Forecast</Name>
+		<ConfigUI>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="AllowOnStateChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="AllowSensorValueChange" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="useIndigoLocation" type="checkbox" defaultValue="true">
+				<Label>Location:</Label>
+				<Description>Use Indigo's location (Indigo &gt; Preferences)</Description>
+			</Field>
+			<Field id="placeName" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Address or place:</Label>
+			</Field>
+			<Field id="placeNameHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>e.g. Bury, UK. Looked up once via OpenStreetMap when you save, filling in the coordinates below. Or leave blank and enter coordinates yourself.</Label>
+			</Field>
+			<Field id="latitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Latitude:</Label>
+			</Field>
+			<Field id="longitude" type="textfield" visibleBindingId="useIndigoLocation" visibleBindingValue="false">
+				<Label>Longitude:</Label>
+			</Field>
+			<Field id="manualOnly" type="checkbox" defaultValue="false">
+				<Label>Manual updates only:</Label>
+				<Description>Skip scheduled polls; update with the Update Now action</Description>
+			</Field>
+			<Field id="sepHistory" type="separator"/>
+			<Field id="logHistory" type="checkbox" defaultValue="false">
+				<Label>Log weather history:</Label>
+				<Description>Record weather values in Indigo's SQL Logger</Description>
+			</Field>
+			<Field id="logHistoryHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Off keeps the history database small. Rain and alert on/off changes are always recorded.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="status">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Status</TriggerLabel>
+				<ControlPageLabel>Status</ControlPageLabel>
+			</State>
+			<State id="lastUpdate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Update</TriggerLabel>
+				<ControlPageLabel>Last Update</ControlPageLabel>
+			</State>
+			<State id="day1_date">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 1 Date</TriggerLabel>
+				<ControlPageLabel>Day 1 Date</ControlPageLabel>
+			</State>
+			<State id="day1_dayName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 1 Day</TriggerLabel>
+				<ControlPageLabel>Day 1 Day</ControlPageLabel>
+			</State>
+			<State id="day1_condition">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 1 Condition</TriggerLabel>
+				<ControlPageLabel>Day 1 Condition</ControlPageLabel>
+			</State>
+			<State id="day1_iconName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 1 Icon Name</TriggerLabel>
+				<ControlPageLabel>Day 1 Icon Name</ControlPageLabel>
+			</State>
+			<State id="day1_high">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 1 High</TriggerLabel>
+				<ControlPageLabel>Day 1 High</ControlPageLabel>
+			</State>
+			<State id="day1_low">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 1 Low</TriggerLabel>
+				<ControlPageLabel>Day 1 Low</ControlPageLabel>
+			</State>
+			<State id="day1_feelsLikeHigh">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 1 Feels-Like High</TriggerLabel>
+				<ControlPageLabel>Day 1 Feels-Like High</ControlPageLabel>
+			</State>
+			<State id="day1_feelsLikeLow">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 1 Feels-Like Low</TriggerLabel>
+				<ControlPageLabel>Day 1 Feels-Like Low</ControlPageLabel>
+			</State>
+			<State id="day1_tempAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 1 Average Temperature</TriggerLabel>
+				<ControlPageLabel>Day 1 Average Temperature</ControlPageLabel>
+			</State>
+			<State id="day1_rainChance">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 1 Rain Chance (%)</TriggerLabel>
+				<ControlPageLabel>Day 1 Rain Chance (%)</ControlPageLabel>
+			</State>
+			<State id="day1_rainAmount">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 1 Rainfall</TriggerLabel>
+				<ControlPageLabel>Day 1 Rainfall</ControlPageLabel>
+			</State>
+			<State id="day1_windMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 1 Max Wind</TriggerLabel>
+				<ControlPageLabel>Day 1 Max Wind</ControlPageLabel>
+			</State>
+			<State id="day1_gustMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 1 Max Gust</TriggerLabel>
+				<ControlPageLabel>Day 1 Max Gust</ControlPageLabel>
+			</State>
+			<State id="day1_uvMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 1 Max UV</TriggerLabel>
+				<ControlPageLabel>Day 1 Max UV</ControlPageLabel>
+			</State>
+			<State id="day1_humidityAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 1 Average Humidity (%)</TriggerLabel>
+				<ControlPageLabel>Day 1 Average Humidity (%)</ControlPageLabel>
+			</State>
+			<State id="day1_cloudCoverAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 1 Average Cloud (%)</TriggerLabel>
+				<ControlPageLabel>Day 1 Average Cloud (%)</ControlPageLabel>
+			</State>
+			<State id="day1_sunrise">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 1 Sunrise</TriggerLabel>
+				<ControlPageLabel>Day 1 Sunrise</ControlPageLabel>
+			</State>
+			<State id="day1_sunset">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 1 Sunset</TriggerLabel>
+				<ControlPageLabel>Day 1 Sunset</ControlPageLabel>
+			</State>
+			<State id="day2_date">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 2 Date</TriggerLabel>
+				<ControlPageLabel>Day 2 Date</ControlPageLabel>
+			</State>
+			<State id="day2_dayName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 2 Day</TriggerLabel>
+				<ControlPageLabel>Day 2 Day</ControlPageLabel>
+			</State>
+			<State id="day2_condition">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 2 Condition</TriggerLabel>
+				<ControlPageLabel>Day 2 Condition</ControlPageLabel>
+			</State>
+			<State id="day2_iconName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 2 Icon Name</TriggerLabel>
+				<ControlPageLabel>Day 2 Icon Name</ControlPageLabel>
+			</State>
+			<State id="day2_high">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 2 High</TriggerLabel>
+				<ControlPageLabel>Day 2 High</ControlPageLabel>
+			</State>
+			<State id="day2_low">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 2 Low</TriggerLabel>
+				<ControlPageLabel>Day 2 Low</ControlPageLabel>
+			</State>
+			<State id="day2_feelsLikeHigh">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 2 Feels-Like High</TriggerLabel>
+				<ControlPageLabel>Day 2 Feels-Like High</ControlPageLabel>
+			</State>
+			<State id="day2_feelsLikeLow">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 2 Feels-Like Low</TriggerLabel>
+				<ControlPageLabel>Day 2 Feels-Like Low</ControlPageLabel>
+			</State>
+			<State id="day2_tempAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 2 Average Temperature</TriggerLabel>
+				<ControlPageLabel>Day 2 Average Temperature</ControlPageLabel>
+			</State>
+			<State id="day2_rainChance">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 2 Rain Chance (%)</TriggerLabel>
+				<ControlPageLabel>Day 2 Rain Chance (%)</ControlPageLabel>
+			</State>
+			<State id="day2_rainAmount">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 2 Rainfall</TriggerLabel>
+				<ControlPageLabel>Day 2 Rainfall</ControlPageLabel>
+			</State>
+			<State id="day2_windMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 2 Max Wind</TriggerLabel>
+				<ControlPageLabel>Day 2 Max Wind</ControlPageLabel>
+			</State>
+			<State id="day2_gustMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 2 Max Gust</TriggerLabel>
+				<ControlPageLabel>Day 2 Max Gust</ControlPageLabel>
+			</State>
+			<State id="day2_uvMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 2 Max UV</TriggerLabel>
+				<ControlPageLabel>Day 2 Max UV</ControlPageLabel>
+			</State>
+			<State id="day2_humidityAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 2 Average Humidity (%)</TriggerLabel>
+				<ControlPageLabel>Day 2 Average Humidity (%)</ControlPageLabel>
+			</State>
+			<State id="day2_cloudCoverAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 2 Average Cloud (%)</TriggerLabel>
+				<ControlPageLabel>Day 2 Average Cloud (%)</ControlPageLabel>
+			</State>
+			<State id="day2_sunrise">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 2 Sunrise</TriggerLabel>
+				<ControlPageLabel>Day 2 Sunrise</ControlPageLabel>
+			</State>
+			<State id="day2_sunset">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 2 Sunset</TriggerLabel>
+				<ControlPageLabel>Day 2 Sunset</ControlPageLabel>
+			</State>
+			<State id="day3_date">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 3 Date</TriggerLabel>
+				<ControlPageLabel>Day 3 Date</ControlPageLabel>
+			</State>
+			<State id="day3_dayName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 3 Day</TriggerLabel>
+				<ControlPageLabel>Day 3 Day</ControlPageLabel>
+			</State>
+			<State id="day3_condition">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 3 Condition</TriggerLabel>
+				<ControlPageLabel>Day 3 Condition</ControlPageLabel>
+			</State>
+			<State id="day3_iconName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 3 Icon Name</TriggerLabel>
+				<ControlPageLabel>Day 3 Icon Name</ControlPageLabel>
+			</State>
+			<State id="day3_high">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 3 High</TriggerLabel>
+				<ControlPageLabel>Day 3 High</ControlPageLabel>
+			</State>
+			<State id="day3_low">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 3 Low</TriggerLabel>
+				<ControlPageLabel>Day 3 Low</ControlPageLabel>
+			</State>
+			<State id="day3_feelsLikeHigh">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 3 Feels-Like High</TriggerLabel>
+				<ControlPageLabel>Day 3 Feels-Like High</ControlPageLabel>
+			</State>
+			<State id="day3_feelsLikeLow">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 3 Feels-Like Low</TriggerLabel>
+				<ControlPageLabel>Day 3 Feels-Like Low</ControlPageLabel>
+			</State>
+			<State id="day3_tempAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 3 Average Temperature</TriggerLabel>
+				<ControlPageLabel>Day 3 Average Temperature</ControlPageLabel>
+			</State>
+			<State id="day3_rainChance">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 3 Rain Chance (%)</TriggerLabel>
+				<ControlPageLabel>Day 3 Rain Chance (%)</ControlPageLabel>
+			</State>
+			<State id="day3_rainAmount">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 3 Rainfall</TriggerLabel>
+				<ControlPageLabel>Day 3 Rainfall</ControlPageLabel>
+			</State>
+			<State id="day3_windMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 3 Max Wind</TriggerLabel>
+				<ControlPageLabel>Day 3 Max Wind</ControlPageLabel>
+			</State>
+			<State id="day3_gustMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 3 Max Gust</TriggerLabel>
+				<ControlPageLabel>Day 3 Max Gust</ControlPageLabel>
+			</State>
+			<State id="day3_uvMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 3 Max UV</TriggerLabel>
+				<ControlPageLabel>Day 3 Max UV</ControlPageLabel>
+			</State>
+			<State id="day3_humidityAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 3 Average Humidity (%)</TriggerLabel>
+				<ControlPageLabel>Day 3 Average Humidity (%)</ControlPageLabel>
+			</State>
+			<State id="day3_cloudCoverAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 3 Average Cloud (%)</TriggerLabel>
+				<ControlPageLabel>Day 3 Average Cloud (%)</ControlPageLabel>
+			</State>
+			<State id="day3_sunrise">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 3 Sunrise</TriggerLabel>
+				<ControlPageLabel>Day 3 Sunrise</ControlPageLabel>
+			</State>
+			<State id="day3_sunset">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 3 Sunset</TriggerLabel>
+				<ControlPageLabel>Day 3 Sunset</ControlPageLabel>
+			</State>
+			<State id="day4_date">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 4 Date</TriggerLabel>
+				<ControlPageLabel>Day 4 Date</ControlPageLabel>
+			</State>
+			<State id="day4_dayName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 4 Day</TriggerLabel>
+				<ControlPageLabel>Day 4 Day</ControlPageLabel>
+			</State>
+			<State id="day4_condition">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 4 Condition</TriggerLabel>
+				<ControlPageLabel>Day 4 Condition</ControlPageLabel>
+			</State>
+			<State id="day4_iconName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 4 Icon Name</TriggerLabel>
+				<ControlPageLabel>Day 4 Icon Name</ControlPageLabel>
+			</State>
+			<State id="day4_high">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 4 High</TriggerLabel>
+				<ControlPageLabel>Day 4 High</ControlPageLabel>
+			</State>
+			<State id="day4_low">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 4 Low</TriggerLabel>
+				<ControlPageLabel>Day 4 Low</ControlPageLabel>
+			</State>
+			<State id="day4_feelsLikeHigh">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 4 Feels-Like High</TriggerLabel>
+				<ControlPageLabel>Day 4 Feels-Like High</ControlPageLabel>
+			</State>
+			<State id="day4_feelsLikeLow">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 4 Feels-Like Low</TriggerLabel>
+				<ControlPageLabel>Day 4 Feels-Like Low</ControlPageLabel>
+			</State>
+			<State id="day4_tempAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 4 Average Temperature</TriggerLabel>
+				<ControlPageLabel>Day 4 Average Temperature</ControlPageLabel>
+			</State>
+			<State id="day4_rainChance">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 4 Rain Chance (%)</TriggerLabel>
+				<ControlPageLabel>Day 4 Rain Chance (%)</ControlPageLabel>
+			</State>
+			<State id="day4_rainAmount">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 4 Rainfall</TriggerLabel>
+				<ControlPageLabel>Day 4 Rainfall</ControlPageLabel>
+			</State>
+			<State id="day4_windMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 4 Max Wind</TriggerLabel>
+				<ControlPageLabel>Day 4 Max Wind</ControlPageLabel>
+			</State>
+			<State id="day4_gustMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 4 Max Gust</TriggerLabel>
+				<ControlPageLabel>Day 4 Max Gust</ControlPageLabel>
+			</State>
+			<State id="day4_uvMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 4 Max UV</TriggerLabel>
+				<ControlPageLabel>Day 4 Max UV</ControlPageLabel>
+			</State>
+			<State id="day4_humidityAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 4 Average Humidity (%)</TriggerLabel>
+				<ControlPageLabel>Day 4 Average Humidity (%)</ControlPageLabel>
+			</State>
+			<State id="day4_cloudCoverAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 4 Average Cloud (%)</TriggerLabel>
+				<ControlPageLabel>Day 4 Average Cloud (%)</ControlPageLabel>
+			</State>
+			<State id="day4_sunrise">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 4 Sunrise</TriggerLabel>
+				<ControlPageLabel>Day 4 Sunrise</ControlPageLabel>
+			</State>
+			<State id="day4_sunset">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 4 Sunset</TriggerLabel>
+				<ControlPageLabel>Day 4 Sunset</ControlPageLabel>
+			</State>
+			<State id="day5_date">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 5 Date</TriggerLabel>
+				<ControlPageLabel>Day 5 Date</ControlPageLabel>
+			</State>
+			<State id="day5_dayName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 5 Day</TriggerLabel>
+				<ControlPageLabel>Day 5 Day</ControlPageLabel>
+			</State>
+			<State id="day5_condition">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 5 Condition</TriggerLabel>
+				<ControlPageLabel>Day 5 Condition</ControlPageLabel>
+			</State>
+			<State id="day5_iconName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 5 Icon Name</TriggerLabel>
+				<ControlPageLabel>Day 5 Icon Name</ControlPageLabel>
+			</State>
+			<State id="day5_high">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 5 High</TriggerLabel>
+				<ControlPageLabel>Day 5 High</ControlPageLabel>
+			</State>
+			<State id="day5_low">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 5 Low</TriggerLabel>
+				<ControlPageLabel>Day 5 Low</ControlPageLabel>
+			</State>
+			<State id="day5_feelsLikeHigh">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 5 Feels-Like High</TriggerLabel>
+				<ControlPageLabel>Day 5 Feels-Like High</ControlPageLabel>
+			</State>
+			<State id="day5_feelsLikeLow">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 5 Feels-Like Low</TriggerLabel>
+				<ControlPageLabel>Day 5 Feels-Like Low</ControlPageLabel>
+			</State>
+			<State id="day5_tempAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 5 Average Temperature</TriggerLabel>
+				<ControlPageLabel>Day 5 Average Temperature</ControlPageLabel>
+			</State>
+			<State id="day5_rainChance">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 5 Rain Chance (%)</TriggerLabel>
+				<ControlPageLabel>Day 5 Rain Chance (%)</ControlPageLabel>
+			</State>
+			<State id="day5_rainAmount">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 5 Rainfall</TriggerLabel>
+				<ControlPageLabel>Day 5 Rainfall</ControlPageLabel>
+			</State>
+			<State id="day5_windMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 5 Max Wind</TriggerLabel>
+				<ControlPageLabel>Day 5 Max Wind</ControlPageLabel>
+			</State>
+			<State id="day5_gustMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 5 Max Gust</TriggerLabel>
+				<ControlPageLabel>Day 5 Max Gust</ControlPageLabel>
+			</State>
+			<State id="day5_uvMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 5 Max UV</TriggerLabel>
+				<ControlPageLabel>Day 5 Max UV</ControlPageLabel>
+			</State>
+			<State id="day5_humidityAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 5 Average Humidity (%)</TriggerLabel>
+				<ControlPageLabel>Day 5 Average Humidity (%)</ControlPageLabel>
+			</State>
+			<State id="day5_cloudCoverAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 5 Average Cloud (%)</TriggerLabel>
+				<ControlPageLabel>Day 5 Average Cloud (%)</ControlPageLabel>
+			</State>
+			<State id="day5_sunrise">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 5 Sunrise</TriggerLabel>
+				<ControlPageLabel>Day 5 Sunrise</ControlPageLabel>
+			</State>
+			<State id="day5_sunset">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 5 Sunset</TriggerLabel>
+				<ControlPageLabel>Day 5 Sunset</ControlPageLabel>
+			</State>
+			<State id="day6_date">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 6 Date</TriggerLabel>
+				<ControlPageLabel>Day 6 Date</ControlPageLabel>
+			</State>
+			<State id="day6_dayName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 6 Day</TriggerLabel>
+				<ControlPageLabel>Day 6 Day</ControlPageLabel>
+			</State>
+			<State id="day6_condition">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 6 Condition</TriggerLabel>
+				<ControlPageLabel>Day 6 Condition</ControlPageLabel>
+			</State>
+			<State id="day6_iconName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 6 Icon Name</TriggerLabel>
+				<ControlPageLabel>Day 6 Icon Name</ControlPageLabel>
+			</State>
+			<State id="day6_high">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 6 High</TriggerLabel>
+				<ControlPageLabel>Day 6 High</ControlPageLabel>
+			</State>
+			<State id="day6_low">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 6 Low</TriggerLabel>
+				<ControlPageLabel>Day 6 Low</ControlPageLabel>
+			</State>
+			<State id="day6_feelsLikeHigh">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 6 Feels-Like High</TriggerLabel>
+				<ControlPageLabel>Day 6 Feels-Like High</ControlPageLabel>
+			</State>
+			<State id="day6_feelsLikeLow">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 6 Feels-Like Low</TriggerLabel>
+				<ControlPageLabel>Day 6 Feels-Like Low</ControlPageLabel>
+			</State>
+			<State id="day6_tempAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 6 Average Temperature</TriggerLabel>
+				<ControlPageLabel>Day 6 Average Temperature</ControlPageLabel>
+			</State>
+			<State id="day6_rainChance">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 6 Rain Chance (%)</TriggerLabel>
+				<ControlPageLabel>Day 6 Rain Chance (%)</ControlPageLabel>
+			</State>
+			<State id="day6_rainAmount">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 6 Rainfall</TriggerLabel>
+				<ControlPageLabel>Day 6 Rainfall</ControlPageLabel>
+			</State>
+			<State id="day6_windMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 6 Max Wind</TriggerLabel>
+				<ControlPageLabel>Day 6 Max Wind</ControlPageLabel>
+			</State>
+			<State id="day6_gustMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 6 Max Gust</TriggerLabel>
+				<ControlPageLabel>Day 6 Max Gust</ControlPageLabel>
+			</State>
+			<State id="day6_uvMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 6 Max UV</TriggerLabel>
+				<ControlPageLabel>Day 6 Max UV</ControlPageLabel>
+			</State>
+			<State id="day6_humidityAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 6 Average Humidity (%)</TriggerLabel>
+				<ControlPageLabel>Day 6 Average Humidity (%)</ControlPageLabel>
+			</State>
+			<State id="day6_cloudCoverAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 6 Average Cloud (%)</TriggerLabel>
+				<ControlPageLabel>Day 6 Average Cloud (%)</ControlPageLabel>
+			</State>
+			<State id="day6_sunrise">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 6 Sunrise</TriggerLabel>
+				<ControlPageLabel>Day 6 Sunrise</ControlPageLabel>
+			</State>
+			<State id="day6_sunset">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 6 Sunset</TriggerLabel>
+				<ControlPageLabel>Day 6 Sunset</ControlPageLabel>
+			</State>
+			<State id="day7_date">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 7 Date</TriggerLabel>
+				<ControlPageLabel>Day 7 Date</ControlPageLabel>
+			</State>
+			<State id="day7_dayName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 7 Day</TriggerLabel>
+				<ControlPageLabel>Day 7 Day</ControlPageLabel>
+			</State>
+			<State id="day7_condition">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 7 Condition</TriggerLabel>
+				<ControlPageLabel>Day 7 Condition</ControlPageLabel>
+			</State>
+			<State id="day7_iconName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 7 Icon Name</TriggerLabel>
+				<ControlPageLabel>Day 7 Icon Name</ControlPageLabel>
+			</State>
+			<State id="day7_high">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 7 High</TriggerLabel>
+				<ControlPageLabel>Day 7 High</ControlPageLabel>
+			</State>
+			<State id="day7_low">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 7 Low</TriggerLabel>
+				<ControlPageLabel>Day 7 Low</ControlPageLabel>
+			</State>
+			<State id="day7_feelsLikeHigh">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 7 Feels-Like High</TriggerLabel>
+				<ControlPageLabel>Day 7 Feels-Like High</ControlPageLabel>
+			</State>
+			<State id="day7_feelsLikeLow">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 7 Feels-Like Low</TriggerLabel>
+				<ControlPageLabel>Day 7 Feels-Like Low</ControlPageLabel>
+			</State>
+			<State id="day7_tempAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 7 Average Temperature</TriggerLabel>
+				<ControlPageLabel>Day 7 Average Temperature</ControlPageLabel>
+			</State>
+			<State id="day7_rainChance">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 7 Rain Chance (%)</TriggerLabel>
+				<ControlPageLabel>Day 7 Rain Chance (%)</ControlPageLabel>
+			</State>
+			<State id="day7_rainAmount">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 7 Rainfall</TriggerLabel>
+				<ControlPageLabel>Day 7 Rainfall</ControlPageLabel>
+			</State>
+			<State id="day7_windMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 7 Max Wind</TriggerLabel>
+				<ControlPageLabel>Day 7 Max Wind</ControlPageLabel>
+			</State>
+			<State id="day7_gustMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 7 Max Gust</TriggerLabel>
+				<ControlPageLabel>Day 7 Max Gust</ControlPageLabel>
+			</State>
+			<State id="day7_uvMax">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 7 Max UV</TriggerLabel>
+				<ControlPageLabel>Day 7 Max UV</ControlPageLabel>
+			</State>
+			<State id="day7_humidityAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 7 Average Humidity (%)</TriggerLabel>
+				<ControlPageLabel>Day 7 Average Humidity (%)</ControlPageLabel>
+			</State>
+			<State id="day7_cloudCoverAvg">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Day 7 Average Cloud (%)</TriggerLabel>
+				<ControlPageLabel>Day 7 Average Cloud (%)</ControlPageLabel>
+			</State>
+			<State id="day7_sunrise">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 7 Sunrise</TriggerLabel>
+				<ControlPageLabel>Day 7 Sunrise</ControlPageLabel>
+			</State>
+			<State id="day7_sunset">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Day 7 Sunset</TriggerLabel>
+				<ControlPageLabel>Day 7 Sunset</ControlPageLabel>
+			</State>
+		</States>
+	</Device>
 	<Device type="sensor" id="apiUsage">
 		<Name>WeatherKit API Usage</Name>
 		<ConfigUI>
@@ -856,7 +1839,13 @@
 				<Label>Monthly allowance:</Label>
 			</Field>
 			<Field id="allowanceHelp" type="label" fontSize="small" fontColor="darkgray">
-				<Label>Calls per month included with your Apple Developer membership. Counts only this Indigo install's requests.</Label>
+				<Label>Calls per month included with your Apple Developer membership.</Label>
+			</Field>
+			<Field id="resetDay" type="textfield" defaultValue="1">
+				<Label>Quota resets on day:</Label>
+			</Field>
+			<Field id="resetDayHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>From Apple's WeatherKit Usage page: 'Resets on Dec 30' means 30. Use Plugins &gt; Apple Weather &gt; Set WeatherKit Usage From Apple to sync the count.</Label>
 			</Field>
 			<Field id="sepHistory" type="separator"/>
 			<Field id="logHistory" type="checkbox" defaultValue="false">
@@ -915,8 +1904,28 @@
 			</State>
 			<State id="month">
 				<ValueType>String</ValueType>
-				<TriggerLabel>Month</TriggerLabel>
-				<ControlPageLabel>Month</ControlPageLabel>
+				<TriggerLabel>Billing Period</TriggerLabel>
+				<ControlPageLabel>Billing Period</ControlPageLabel>
+			</State>
+			<State id="resetDate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Quota Resets</TriggerLabel>
+				<ControlPageLabel>Quota Resets</ControlPageLabel>
+			</State>
+			<State id="syncedFromApple">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Synced From Apple</TriggerLabel>
+				<ControlPageLabel>Last Synced From Apple</ControlPageLabel>
+			</State>
+			<State id="syncedValue">
+				<ValueType>Number</ValueType>
+				<TriggerLabel>Synced Value (-1 = never)</TriggerLabel>
+				<ControlPageLabel>Synced Value (-1 = never)</ControlPageLabel>
+			</State>
+			<State id="quotaExceeded">
+				<ValueType boolType="TrueFalse">Boolean</ValueType>
+				<TriggerLabel>Allowance Used Up</TriggerLabel>
+				<ControlPageLabel>Allowance Used Up</ControlPageLabel>
 			</State>
 			<State id="lastCallTime">
 				<ValueType>String</ValueType>
